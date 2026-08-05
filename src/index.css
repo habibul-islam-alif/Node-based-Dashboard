@@ -120,3 +120,14 @@ html, body, #root {
   animation: dropdownEnter 180ms ease-out;
   transform-origin: top center;
 }
+
+/* ============================================
+   Responsive helpers (no visual change on desktop)
+   - Ensures the ReactFlow canvas fills its parent
+     even when the parent uses flex/min-h-0 to shrink.
+   ============================================ */
+.react-flow {
+  width: 100%;
+  height: 100%;
+}
+

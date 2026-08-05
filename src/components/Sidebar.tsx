@@ -83,8 +83,8 @@ function NavItem({
           active ? 'text-white' : danger ? 'text-rose-500' : 'text-slate-600'
         }`}
       />
-      <span>{label}</span>
-    </button>
+      <span className="hidden md:inline">{label}</span>
+      </button>
   );
 }
 
@@ -110,7 +110,7 @@ function DropdownNavItem({
       }`}
     >
       <Icon className={`w-[18px] h-[18px] ${isOpen ? 'text-slate-700' : 'text-slate-500'}`} />
-      <span>{label}</span>
+      <span className="hidden md:inline">{label}</span>
       <span className="ml-auto w-5 h-5 rounded-md flex items-center justify-center transition-colors">
         <Plus className="w-4 h-4 text-slate-500" strokeWidth={2.5} />
       </span>
@@ -145,7 +145,7 @@ function DropdownPanel({
 
   return (
     // Same horizontal padding as nav items (px-3), so the panel is flush w/ sidebar buttons
-    <div className="px-3 mb-1">
+    <div className="px-1 md:px-3 mb-1">
       <div
         ref={ref}
         className="bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-200/50 overflow-hidden dropdown-enter"
@@ -196,9 +196,9 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-[260px] shrink-0 h-screen bg-white border-slate-200 flex flex-col">
+    <aside className="w-[72px] md:w-[260px] shrink-0 h-screen bg-white border-slate-200 flex flex-col transition-[width] duration-200">
       {/* Brand */}
-      <div className="px-6 pt-6 pb-5">
+      <div className="px-3 md:px-6 pt-6 pb-5">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-[#0070F3] flex items-center justify-center shadow-sm overflow-hidden">
             <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7 text-white">
@@ -214,14 +214,14 @@ export default function Sidebar() {
               />
             </svg>
           </div>
-          <div>
+          <div className="hidden md:block">
             <div className="text-[20px] font-bold text-slate-900 tracking-tight">FlowForge AI</div>
           </div>
         </div>
       </div>
 
       {/* Search */}
-      <div className="px-4 pb-4">
+      <div className="px-3 md:px-4 pb-4 hidden md:block">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
           <input
@@ -237,7 +237,7 @@ export default function Sidebar() {
 
       {/* MAIN MENU */}
       <nav className="scrollbar-none flex-1 overflow-y-auto px-3 pb-4">
-        <div className="px-3 pt-2 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider">
+        <div className="px-3 pt-2 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider hidden md:block">
           MAIN MENU
         </div>
         <div className="space-y-1">
@@ -280,7 +280,7 @@ export default function Sidebar() {
           )}
         </div>
 
-        <div className="px-3 pt-6 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider">
+        <div className="px-3 pt-6 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider hidden md:block">
           GENERAL
         </div>
         <div className="space-y-1">
@@ -292,7 +292,7 @@ export default function Sidebar() {
 
       {/* User Badge */}
       <div className="p-3 border-slate-200">
-        <div className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-200 transition-colors cursor-pointer">
+        <div className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-200 transition-colors cursor-pointer justify-center md:justify-start">
           <div className="relative shrink-0">
             <img
               src="https://images.unsplash.com/photo-1615109398623-88346a601842?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -300,11 +300,11 @@ export default function Sidebar() {
               className="w-10 h-10 rounded-lg object-cover shadow-sm"
             />
         </div>
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 hidden md:block">
             <div className="text-sm font-semibold text-slate-900 truncate">Michael Andrew</div>
             <div className="text-[11px] text-slate-500 truncate">Admin</div>
           </div>
-          <div className="flex flex-col items-center justify-center w-7 h-7 rounded-md hover:bg-slate-100 transition-colors group cursor-pointer" title="Switch account">
+          <div className="hidden md:flex flex-col items-center justify-center w-7 h-7 rounded-md hover:bg-slate-100 transition-colors group cursor-pointer" title="Switch account">
             <ChevronUp className="w-3.5 h-3.5 mb-1 text-slate-500 group-hover:text-slate-700 transition-colors" strokeWidth={2.5} />
             <ChevronDown className="w-3.5 h-3.5 -mt-1 text-slate-500 group-hover:text-slate-700 transition-colors" strokeWidth={2.5} />
           </div>
