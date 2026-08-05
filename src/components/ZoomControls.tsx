@@ -9,7 +9,7 @@ interface ZoomControlsProps {
 
 export default function ZoomControls({ zoom, onZoomIn, onZoomOut, onReset }: ZoomControlsProps) {
   return (
-    <div className="absolute bottom-6 right-6 z-20 flex items-center gap-1 px-1.5 py-1.5 bg-white border border-slate-200 rounded-xl shadow-md">
+    <div className="hidden md:flex absolute bottom-6 right-6 z-20 items-center gap-1 px-1.5 py-1.5 bg-white border border-slate-200 rounded-xl shadow-md">
       <button
         onClick={onZoomOut}
         className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors"

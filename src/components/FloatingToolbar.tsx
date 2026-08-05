@@ -18,7 +18,7 @@ const items = [
 
 export default function FloatingToolbar() {
   return (
-    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <div className="hidden md:flex absolute bottom-5 left-1/2 -translate-x-1/2 z-20 items-center gap-2">
       {/* Bottom-left Move to Next Section */}
       <div className="absolute left-[-580px] top-1/2 mt-3 -translate-y-1/2">
         <button className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl shadow-md text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all">

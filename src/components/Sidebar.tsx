@@ -83,7 +83,7 @@ function NavItem({
           active ? 'text-white' : danger ? 'text-rose-500' : 'text-slate-600'
         }`}
       />
-      <span className="hidden md:inline">{label}</span>
+      <span className="inline">{label}</span>
       </button>
   );
 }
@@ -110,7 +110,7 @@ function DropdownNavItem({
       }`}
     >
       <Icon className={`w-[18px] h-[18px] ${isOpen ? 'text-slate-700' : 'text-slate-500'}`} />
-      <span className="hidden md:inline">{label}</span>
+      <span className="inline">{label}</span>
       <span className="ml-auto w-5 h-5 rounded-md flex items-center justify-center transition-colors">
         <Plus className="w-4 h-4 text-slate-500" strokeWidth={2.5} />
       </span>
@@ -186,7 +186,13 @@ function DropdownPanel({
   );
 }
 
-export default function Sidebar() {
+export default function Sidebar({
+  isOpen = false,
+  onClose = () => {},
+}: {
+  isOpen?: boolean;
+  onClose?: () => void;
+}) {
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const appBtnRef = useRef<HTMLButtonElement>(null);
   const historyBtnRef = useRef<HTMLButtonElement>(null);
@@ -196,9 +202,24 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-[72px] md:w-[260px] shrink-0 h-screen bg-white border-slate-200 flex flex-col transition-[width] duration-200">
+    <>
+      {/* Mobile-only backdrop: closes sidebar when tapping outside.
+          Hidden on md+ so desktop behavior is untouched. */}
+      <div
+        onClick={onClose}
+        className={`fixed inset-0 bg-slate-900/40 z-30 md:hidden transition-opacity duration-200 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden="true"
+      />
+
+      <aside
+        className={`fixed md:static z-40 md:z-auto w-[260px] shrink-0 h-screen bg-white border-slate-200 flex flex-col transition-transform duration-200 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+        }`}
+      >
       {/* Brand */}
-      <div className="px-3 md:px-6 pt-6 pb-5">
+      <div className="px-6 pt-6 pb-5">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-[#0070F3] flex items-center justify-center shadow-sm overflow-hidden">
             <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7 text-white">
@@ -214,14 +235,14 @@ export default function Sidebar() {
               />
             </svg>
           </div>
-          <div className="hidden md:block">
+          <div>
             <div className="text-[20px] font-bold text-slate-900 tracking-tight">FlowForge AI</div>
           </div>
         </div>
       </div>
 
       {/* Search */}
-      <div className="px-3 md:px-4 pb-4 hidden md:block">
+      <div className="px-4 pb-4">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
           <input
@@ -237,7 +258,7 @@ export default function Sidebar() {
 
       {/* MAIN MENU */}
       <nav className="scrollbar-none flex-1 overflow-y-auto px-3 pb-4">
-        <div className="px-3 pt-2 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider hidden md:block">
+        <div className="px-3 pt-2 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider block">
           MAIN MENU
         </div>
         <div className="space-y-1">
@@ -280,7 +301,7 @@ export default function Sidebar() {
           )}
         </div>
 
-        <div className="px-3 pt-6 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider hidden md:block">
+        <div className="px-3 pt-6 pb-2 text-[11px] font-semibold text-slate-400 tracking-wider block">
           GENERAL
         </div>
         <div className="space-y-1">
@@ -300,7 +321,7 @@ export default function Sidebar() {
               className="w-10 h-10 rounded-lg object-cover shadow-sm"
             />
         </div>
-          <div className="flex-1 min-w-0 hidden md:block">
+          <div className="flex-1 min-w-0 block">
             <div className="text-sm font-semibold text-slate-900 truncate">Michael Andrew</div>
             <div className="text-[11px] text-slate-500 truncate">Admin</div>
           </div>
@@ -311,5 +332,6 @@ export default function Sidebar() {
         </div>
       </div>
     </aside>
+    </>
   );
 }
