@@ -33,7 +33,6 @@ const mainMenu = [
   { icon: Link2, label: 'Integrations' },
 ];
 
-// First 3 items shown directly, then "+ Add New" appears as the 4th special row.
 const dropdownMenus: Record<Exclude<DropdownKey, null>, DropdownItem[]> = {
   app: [
     { label: 'New App' },
@@ -79,7 +78,7 @@ function NavItem({
       }`}
     >
       <Icon
-        className={`w-[18px] h-[18px] ${
+        className={`w-4.5 h-4.5 ${
           active ? 'text-white' : danger ? 'text-rose-500' : 'text-slate-600'
         }`}
       />
@@ -109,7 +108,7 @@ function DropdownNavItem({
         isOpen ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
       }`}
     >
-      <Icon className={`w-[18px] h-[18px] ${isOpen ? 'text-slate-700' : 'text-slate-500'}`} />
+      <Icon className={`w-4.5 h-4.5 ${isOpen ? 'text-slate-700' : 'text-slate-500'}`} />
       <span className="inline">{label}</span>
       <span className="ml-auto w-5 h-5 rounded-md flex items-center justify-center transition-colors">
         <Plus className="w-4 h-4 text-slate-500" strokeWidth={2.5} />
@@ -134,7 +133,6 @@ function DropdownPanel({
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
-      // Ignore clicks on the panel itself or the toggle button
       if (ref.current && ref.current.contains(target)) return;
       if (buttonRef.current && buttonRef.current.contains(target)) return;
       onClose();
@@ -144,14 +142,12 @@ function DropdownPanel({
   }, [onClose, buttonRef]);
 
   return (
-    // Same horizontal padding as nav items (px-3), so the panel is flush w/ sidebar buttons
     <div className="px-1 md:px-3 mb-1">
       <div
         ref={ref}
         className="bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-200/50 overflow-hidden dropdown-enter"
       >
-        {/* Scrollable list — internal scroll only, sidebar stays put */}
-        <div className="dropdown-scroll max-h-[180px] overflow-y-auto py-1.5">
+        <div className="dropdown-scroll max-h-45 overflow-y-auto py-1.5">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
             return (
@@ -171,7 +167,6 @@ function DropdownPanel({
           })}
         </div>
 
-        {/* 4th item: "+ Add New" custom row (always visible, not scrollable) */}
         <button
           onClick={onClose}
           className="w-full flex items-center gap-2 px-3 py-2.5 text-[12px] font-semibold text-blue-600 bg-blue-50/60 hover:bg-blue-50 border-t border-dashed border-slate-200 transition-colors group"
@@ -203,8 +198,6 @@ export default function Sidebar({
 
   return (
     <>
-      {/* Mobile-only backdrop: closes sidebar when tapping outside.
-          Hidden on md+ so desktop behavior is untouched. */}
       <div
         onClick={onClose}
         className={`fixed inset-0 bg-slate-900/40 z-30 md:hidden transition-opacity duration-200 ${
@@ -214,7 +207,7 @@ export default function Sidebar({
       />
 
       <aside
-        className={`fixed md:static z-40 md:z-auto w-[260px] shrink-0 h-screen bg-white border-slate-200 flex flex-col transition-transform duration-200 ${
+        className={`fixed md:static z-40 md:z-auto w-65 shrink-0 h-screen bg-white border-slate-200 flex flex-col transition-transform duration-200 ${
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >

@@ -18,7 +18,7 @@ export default function ZoomControls({ zoom, onZoomIn, onZoomOut, onReset }: Zoo
       </button>
       <button
         onClick={onReset}
-        className="px-2 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors min-w-[56px]"
+        className="px-2 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors min-w-14"
       >
         <span className="text-[12px] font-semibold text-slate-700">
           {Math.round(zoom * 100)}%

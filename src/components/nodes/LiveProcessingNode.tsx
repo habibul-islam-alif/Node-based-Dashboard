@@ -5,10 +5,10 @@ export default function LiveProcessingNode({ selected: isSelected }: NodeProps) 
   return (
     <div className="relative flex items-center gap-3">
       <div className="relative">
-        <Handle id="top" type="target" position={Position.Top} className="!opacity-0 !pointer-events-none" />
-        <Handle id="left" type="target" position={Position.Left} className="!opacity-0 !pointer-events-none" />
-        <Handle id="bottom" type="source" position={Position.Bottom} className="!opacity-0 !pointer-events-none" />
-        <Handle id="right" type="source" position={Position.Right} className="!opacity-0 !pointer-events-none" />
+        <Handle id="top" type="target" position={Position.Top} className="opacity-0! pointer-events-none!" />
+        <Handle id="left" type="target" position={Position.Left} className="opacity-0! pointer-events-none!" />
+        <Handle id="bottom" type="source" position={Position.Bottom} className="opacity-0! pointer-events-none!" />
+        <Handle id="right" type="source" position={Position.Right} className="opacity-0! pointer-events-none!" />
 
         <div
           className={`w-14 h-14 border border-dashed bg-white rounded-xl flex items-center justify-center shadow-sm transition-all ${

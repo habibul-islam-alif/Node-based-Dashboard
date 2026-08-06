@@ -9,10 +9,10 @@ export default function ExtendedToolsNode({ selected: isSelected }: NodeProps) {
           id="top"
           type="target"
           position={Position.Top}
-          className="!opacity-0 !pointer-events-none"
+          className="opacity-0! pointer-events-none!"
         />
         <div
-          className={`w-[40px] h-[40px] rounded-xl border-2 border-dashed bg-white flex items-center justify-center transition-all ${
+          className={`w-10 h-10 rounded-xl border-2 border-dashed bg-white flex items-center justify-center transition-all ${
             isSelected ? 'border-[#0073F6] bg-blue-50/30' : 'border-slate-300 hover:border-slate-400'
           }`}
         >

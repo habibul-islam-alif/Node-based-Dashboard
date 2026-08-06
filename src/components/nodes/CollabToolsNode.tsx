@@ -16,8 +16,8 @@ export default function CollabToolsNode({ data }: NodeProps) {
 
   return (
     <div className="relative">
-      <Handle type="target" position={Position.Left} className="!bg-white !border-slate-300 !w-2 !h-2" />
-      <Handle type="source" position={Position.Right} className="!bg-white !border-slate-300 !w-2 !h-2" />
+      <Handle type="target" position={Position.Left} className="bg-white! border-slate-300! w-2! h-2!" />
+      <Handle type="source" position={Position.Right} className="bg-white! border-slate-300! w-2! h-2!" />
       <div
         className="w-10 h-10 rounded-full flex items-center justify-center shadow-sm"
         style={{ backgroundColor: bg }}

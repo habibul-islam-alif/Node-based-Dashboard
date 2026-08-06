@@ -42,7 +42,7 @@ const nodeTypes: NodeTypes = {
 };
 
 const initialNodes: Node[] = [
-  // --- TOP TEXT LABEL ---
+  // TOP TEXT LABEL
   {
     id: 'submission-text',
     type: 'textLabel',
@@ -50,7 +50,7 @@ const initialNodes: Node[] = [
     data: { label: '5 New Submissions Task' },
   },
 
-  // --- COLUMN 1: LEFT ENTRY & ATTRIBUTES ---
+  // COLUMN 1: LEFT ENTRY & ATTRIBUTES
   {
     id: 'node-entry',
     type: 'entryPoint',
@@ -88,7 +88,7 @@ const initialNodes: Node[] = [
     data: {},
   },
 
-  // --- COLUMN 2: CENTRAL SPINE ---
+  // COLUMN 2: CENTRAL SPINE
   {
     id: 'node-add-trigger',
     type: 'addTrigger',
@@ -156,7 +156,7 @@ const initialNodes: Node[] = [
     data: { variant: 'blue' },
   },
 
-  // --- COLUMN 3: RIGHT LIVE OPERATIONS ---
+  // COLUMN 3: RIGHT LIVE OPERATIONS
   {
     id: 'node-live-processing',
     type: 'liveProcessing',
@@ -184,7 +184,7 @@ const initialNodes: Node[] = [
 ];
 
 const initialEdges: BuiltInEdge[] = [
-  // --- BLUE ENTRY FLOWS (WITH ROUNDED BORDER RADIUS) ---
+  // BLUE ENTRY FLOWS
   {
     id: 'e-entry-queue',
     source: 'node-entry',
@@ -228,7 +228,7 @@ const initialEdges: BuiltInEdge[] = [
     markerEnd: { type: MarkerType.ArrowClosed, color: '#0073F6', width: 10, height: 10 },
   },
 
-  // --- GREY HORIZONTAL ATTRIBUTE ARROWS ---
+  // GREY HORIZONTAL ATTRIBUTE ARROWS
   {
     id: 'e-due-assignee',
     source: 'attr-due',
@@ -260,7 +260,7 @@ const initialEdges: BuiltInEdge[] = [
     markerEnd: { type: MarkerType.ArrowClosed, color: '#94A3B8', width: 10, height: 10 },
   },
 
-  // --- CENTER SPINE FLOW ---
+  // CENTER SPINE FLOW
   {
     id: 'e-trigger-queue',
     source: 'node-add-trigger',
@@ -289,14 +289,14 @@ const initialEdges: BuiltInEdge[] = [
     style: { stroke: '#FF8A00', strokeDasharray: '5 5' },
   },
 
-  // --- CURVED SUB-TREE BRANCHES FROM ORANGE PILL ---
+  // CURVED SUB-TREE BRANCHES FROM ORANGE PILL
  {
     id: 'e-orange-teamsync',
     source: 'status-orange',
     sourceHandle: 'bottom',
     target: 'mid-team-sync',
     targetHandle: 'top',
-    type: 'default', // Bezier curve for smooth organic arch
+    type: 'default',
     style: { stroke: '#0073F6', strokeDasharray: '4 4' },
   },
   {
@@ -314,7 +314,7 @@ const initialEdges: BuiltInEdge[] = [
     sourceHandle: 'bottom',
     target: 'mid-metadata',
     targetHandle: 'top',
-    type: 'default', // Bezier curve for smooth organic arch
+    type: 'default',
     style: { stroke: '#94A3B8', strokeDasharray: '4 4' },
   },
 
@@ -358,7 +358,7 @@ const initialEdges: BuiltInEdge[] = [
     style: { stroke: '#00A843', strokeDasharray: '5 5' },
   },
 
-  // --- GREEN LIVE OPERATIONS FLOW (WITH ROUNDED BORDER RADIUS) ---
+  // GREEN LIVE OPERATIONS FLOW
   {
     id: 'e-queue-live',
     source: 'node-task-queue',
@@ -413,8 +413,6 @@ function CanvasInner() {
     zoomOut({ duration: 200 });
   }, [zoomOut]);
 
-  // Keep the displayed zoom % in sync with the actual viewport zoom on every change
-  // (scroll wheel, +/- buttons, drag-pan, programmatic setViewport, etc.)
   const handleMove = useCallback((_event: MouseEvent | TouchEvent | null, viewport: { x: number; y: number; zoom: number }) => {
     setZoom(viewport.zoom);
   }, []);
@@ -446,10 +444,9 @@ function CanvasInner() {
           id="dot-bg"
           variant={BackgroundVariant.Dots}
           gap={22}
-          size={0} // Hide default dots
+          size={0}
           color="transparent"
         />
-        {/* Custom SVG Colon Matrix Pattern */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none">
           <pattern
             id="colon-matrix"

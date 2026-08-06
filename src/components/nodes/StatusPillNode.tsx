@@ -14,10 +14,10 @@ export default function StatusPillNode({ data }: NodeProps) {
 
   return (
     <div className="relative">
-      <Handle id="top" type="target" position={Position.Top} className="!opacity-0 !pointer-events-none" />
-      <Handle id="bottom" type="source" position={Position.Bottom} className="!opacity-0 !pointer-events-none" />
-      <Handle id="left" type="source" position={Position.Left} className="!opacity-0 !pointer-events-none" />
-      <Handle id="right" type="source" position={Position.Right} className="!opacity-0 !pointer-events-none" />
+      <Handle id="top" type="target" position={Position.Top} className="opacity-0! pointer-events-none!" />
+      <Handle id="bottom" type="source" position={Position.Bottom} className="opacity-0! pointer-events-none!" />
+      <Handle id="left" type="source" position={Position.Left} className="opacity-0! pointer-events-none!" />
+      <Handle id="right" type="source" position={Position.Right} className="opacity-0! pointer-events-none!" />
 
       <div
         className="text-white px-4 py-2 rounded-full shadow-sm flex items-center gap-2 font-medium text-sm whitespace-nowrap"
@@ -25,7 +25,7 @@ export default function StatusPillNode({ data }: NodeProps) {
       >
         <div className="w-5 h-5 rounded flex items-center justify-center shrink-0">
           {isOrange ? (
-            <div className="flex items-center justify-center gap-[1px]">
+            <div className="flex items-center justify-center gap-px">
               <X className="w-4 h-4 text-white" strokeWidth={3} />
             </div>
           ) : (

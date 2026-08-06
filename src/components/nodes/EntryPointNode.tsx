@@ -19,21 +19,19 @@ export default function EntryPointNode({ selected: isSelected }: NodeProps) {
 
   return (
     <div className="relative">
-      {/* Left handle stays centered on left edge */}
       <Handle 
         id="left" 
         type="source" 
         position={Position.Left} 
-        className="!opacity-0 !pointer-events-none" 
+        className="opacity-0! pointer-events-none!" 
       />
 
-      {/* Right handle positioned near top (~68px from top) aligned with Direct Entry */}
       <Handle
         id="right"
         type="source"
         position={Position.Right}
         style={{ top: '68px' }}
-        className="!opacity-0 !pointer-events-none"
+        className="opacity-0! pointer-events-none!"
       />
 
       <div

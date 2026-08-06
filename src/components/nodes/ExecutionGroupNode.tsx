@@ -27,8 +27,8 @@ export default function ExecutionGroupNode({ data, selected: isSelected }: NodeP
 
   return (
     <div className="relative flex flex-col items-center gap-1.5">
-      <Handle type="target" position={Position.Left} className="!bg-white !border-slate-300 !w-2 !h-2" />
-      <Handle type="source" position={Position.Right} className="!bg-white !border-slate-300 !w-2 !h-2" />
+      <Handle type="target" position={Position.Left} className="bg-white! border-slate-300! w-2! h-2!" />
+      <Handle type="source" position={Position.Right} className="bg-white! border-slate-300! w-2! h-2!" />
       <div
         className={`w-14 h-14 border border-slate-200 shadow-sm rounded-xl bg-white flex items-center justify-center transition-all ${
           isSelected ? 'border-[#0073F6] border-2' : ''

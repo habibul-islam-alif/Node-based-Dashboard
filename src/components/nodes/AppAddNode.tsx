@@ -8,13 +8,13 @@ export default function AppAddNode({ selected: isSelected }: NodeProps) {
         id="top"
         type="target"
         position={Position.Top}
-        className="!opacity-0 !pointer-events-none"
+        className="opacity-0! pointer-events-none!"
       />
       <Handle
         id="left"
         type="target"
         position={Position.Left}
-        className="!opacity-0 !pointer-events-none"
+        className="opacity-0! pointer-events-none!"
       />
       <div
         className={`w-10 h-10 rounded-xl border-2 border-dashed bg-white flex items-center justify-center transition-all ${
